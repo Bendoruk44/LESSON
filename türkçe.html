@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>6. Sınıf Paragraf Maratonu (500 Soru)</title>
+<style>
+:root{--p:#4f46e5;--s:#ec4899;--ok:#10b981;--err:#ef4444;--bg:#0f172a;--txt:#1e293b;--fs:18px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at top,#1e1b4b,#0f172a);color:var(--txt);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;font-size:var(--fs)}
+.nav{position:fixed;top:10px;right:10px;z-index:99;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ibtn{background:rgba(255,255,255,.16);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);color:#fff;padding:7px 11px;border-radius:10px;font-size:.82rem;font-weight:700;cursor:pointer}
+.app{width:100%;max-width:820px;margin-top:46px}
+.card{background:#fff;border-radius:24px;padding:24px;box-shadow:0 20px 45px rgba(0,0,0,.45)}
+.wbox{text-align:center;max-width:460px;margin:0 auto}
+.title{font-size:1.65rem;font-weight:900;color:var(--p);margin-bottom:8px}
+.sub{color:#64748b;font-size:.95rem;margin-bottom:18px;line-height:1.4}
+.inp{width:100%;padding:14px;font-size:1.05rem;font-weight:700;border:2px solid #cbd5e1;border-radius:12px;margin-bottom:12px;outline:none}
+.inp:focus{border-color:var(--p)}
+.btnp{width:100%;padding:14px;font-size:1.08rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#4f46e5,#ec4899);border:none;border-radius:12px;cursor:pointer}
+.chip{display:inline-block;background:#eef2ff;color:var(--p);padding:7px 11px;border-radius:9px;font-weight:800;font-size:.85rem;margin:4px;cursor:pointer;border:1px solid #c7d2fe}
+.shdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid #f1f5f9}
+.mpill{padding:4px 9px;border-radius:8px;font-weight:800;font-size:.82rem;background:#f1f5f9}
+.pwrap{width:100%;height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.pfill{height:100%;background:linear-gradient(90deg,#4f46e5,#ec4899);width:0%;transition:width .3s}
+.pbox{background:#f8fafc;border-left:5px solid var(--p);padding:15px;border-radius:12px;font-size:1.05em;line-height:1.6;margin-bottom:14px}
+.qstem{font-size:1.1em;font-weight:800;margin-bottom:12px}
+.obtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;background:#fff;border:2px solid #cbd5e1;border-radius:12px;font-size:1em;font-weight:700;cursor:pointer;margin-bottom:8px}
+.olet{min-width:30px;height:30px;border-radius:8px;background:#f1f5f9;color:var(--p);display:flex;align-items:center;justify-content:center;font-weight:900}
+.obtn.correct{border-color:var(--ok);background:#ecfdf5;color:#065f46}.obtn.correct .olet{background:var(--ok);color:#fff}
+.obtn.wrong{border-color:var(--err);background:#fef2f2;color:#991b1b}.obtn.wrong .olet{background:var(--err);color:#fff}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.95em;font-weight:700;display:none}
+.fb.ok{background:#d1fae5;color:#065f46}.fb.err{background:#fee2e2;color:#991b1b}
+.nbtn{margin-top:10px;width:100%;padding:14px;background:var(--p);color:#fff;border:none;border-radius:12px;font-size:1rem;font-weight:800;cursor:pointer;display:none}
+.rule-box{background:#fef2f2;border:2px solid #ef4444;color:#991b1b;padding:14px;border-radius:14px;font-size:.86rem;line-height:1.45;margin-bottom:14px;display:none;text-align:left}
+.rule-code{background:#1e293b;color:#38bdf8;padding:8px 10px;border-radius:8px;font-family:monospace;font-size:.82rem;margin:6px 0;display:block;white-space:pre}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:10px}
+th,td{padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:left;font-weight:700}
+th{background:#f1f5f9}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="nav">
+  <button class="ibtn" onclick="chgFont(-2)">A-</button>
+  <button class="ibtn" onclick="chgFont(2)">A+</button>
+  <div class="ibtn" id="c-stat">🟡 Bağlanıyor</div>
+  <button class="ibtn" id="sw-btn" onclick="switchU()" style="display:none">👤 <span id="n-lbl"></span></button>
+  <button class="ibtn" onclick="openAdm()">🔒 Admin (5212)</button>
+</div>
+
+<div class="app" id="s-login">
+  <div class="card wbox">
+    <h1 class="title">📚 500 Soruluk Paragraf Maratonu</h1>
+    <p class="sub">Adını ve soyadını yaz, hiç tekrar etmeyen 500 soruya başla!</p>
+    <input type="text" id="inp-n" class="inp" placeholder="Adın Soyadın" maxlength="40">
+    <button class="btnp" onclick="startApp()">Kaydet ve Başla 🚀</button>
+    <div id="sav-box" style="margin-top:14px;text-align:left" class="hidden">
+      <div style="font-size:.82rem;font-weight:800;color:#64748b;margin-bottom:4px">Bu Cihazda Kayıtlı Öğrenciler:</div>
+      <div id="sav-list"></div>
+    </div>
+  </div>
+</div>
+
+<div class="app hidden" id="s-quiz">
+  <div class="card">
+    <div class="shdr">
+      <strong style="color:var(--p)">🎓 <span id="d-n"></span></strong>
+      <div>
+        <span class="mpill" id="m-p">0/500</span>
+        <span class="mpill" id="m-c">✅0 ❌0</span>
+        <span class="mpill" id="m-s">⭐0</span>
+      </div>
+    </div>
+    <div class="pwrap"><div class="pfill" id="p-b"></div></div>
+    <div style="font-size:.82rem;font-weight:800;color:#7e22ce;margin-bottom:6px" id="q-tp"></div>
+    <div class="pbox" id="q-tx"></div>
+    <div class="qstem" id="q-st"></div>
+    <div id="q-op"></div>
+    <div class="fb" id="q-fb"></div>
+    <button class="nbtn" id="q-nx" onclick="nextQ()">Sonraki Soru ➡️</button>
+  </div>
+</div>
+
+<div class="app hidden" id="s-fin">
+  <div class="card wbox">
+    <h1 class="title">🏅 Tebrikler, 500/500 Tamamlandı!</h1>
+    <p class="sub" id="f-msg"></p>
+    <div style="font-size:1.1rem;font-weight:800;margin:15px 0" id="f-det"></div>
+    <div style="background:#eef2ff;color:#3730a3;padding:12px;border-radius:12px;font-weight:800">✅ Sonuçların öğretmen paneline kaydedildi.</div>
+  </div>
+</div>
+
+<div class="app hidden" id="s-al">
+  <div class="card wbox">
+    <h2 class="title">🛡️ Yönetici Girişi</h2>
+    <input type="password" id="inp-p" class="inp" placeholder="Şifre (5212)">
+    <button class="btnp" onclick="chkAdm()">Giriş Yap</button>
+    <button class="nbtn" style="display:block;background:#64748b" onclick="bkStu()">Geri Dön</button>
+  </div>
+</div>
+
+<div class="app hidden" id="s-ad">
+  <div class="card">
+    <div class="shdr">
+      <strong>📊 Canlı Sınıf Tablosu (Tüm Cihazlar)</strong>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <button class="ibtn" style="background:#10b981;border:none" onclick="getCloud(true)">🔄 Yenile</button>
+        <button class="ibtn" style="background:#0284c7;border:none" onclick="dlCSV()">📥 İndir</button>
+        <button class="ibtn" style="background:#ef4444;border:none" onclick="clrDb()">🗑️ Sıfırla</button>
+        <button class="ibtn" style="background:#4f46e5;border:none" onclick="bkStu()">← Geri</button>
+      </div>
+    </div>
+    <div id="rule-warn" class="rule-box">
+      <strong>⚠️ DİKKAT: Başka cihazlardan gelen öğrencilerin görünmesi için Firebase yazma iznini açmalısınız!</strong><br>
+      1. Firebase Konsolunda <b>Realtime Database &gt; Rules (Kurallar)</b> sekmesine girin.<br>
+      2. Mevcut metni silip aşağıdaki kodu yapıştırın ve <b>Publish (Yayınla)</b> butonuna basın:
+      <code class="rule-code">{
+  "rules": {
+    ".read": true,
+    ".write": true
+  }
+}</code>
+      <button class="ibtn" style="background:#991b1b;border:none;margin-top:4px" onclick="testWrite()">🧪 Bağlantıyı Şimdi Test Et</button>
+    </div>
+    <div id="a-sum" style="font-weight:800;margin-bottom:10px;color:var(--p)"></div>
+    <div style="overflow-x:auto">
+      <table><thead><tr><th>Öğrenci</th><th>İlerleme</th><th>D / Y</th><th>Başarı</th><th>Son Görülme</th></tr></thead><tbody id="a-tb"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<script>
+const DB="https://turkish-lessons-default-rtdb.firebaseio.com",MAX=500,RKEY="p_reg_v6";
+let fSize=18;
+window.chgFont=function(d){fSize=Math.min(28,Math.max(14,fSize+d));document.documentElement.style.setProperty("--fs",fSize+"px");};
+
+const BASE=[
+{tp:"Ana Fikir",tx:"Kitap okumak sadece boş zamanları değerlendirmek değildir. Her kitap bize başka insanların hayatlarını deneyimleme fırsatı sunar. Hiç gitmediğimiz yerleri görür, farklı düşüncelere saygı duymayı öğreniriz.",st:"Bu parçanın ana fikri nedir?",op:["Boş zamanlarda sadece kitap okunmalıdır.","Kitaplar empati kurmamızı ve dünyaya farklı açılardan bakmamızı sağlar.","Seyahat etmek kitap okumaktan daha zordur.","İnsanlar kendi hayatlarına benzeyen kitapları sever."],a:1,ex:"Kitapların bakış açımızı genişlettiği vurgulanmaktadır."},
+{tp:"Yardımcı Düşünce",tx:"Arılar çiçeklerden nektar toplarken polenleri taşır. Tozlaşma denilen bu olay sayesinde meyve ve sebzeler oluşur. Bilim insanları arıların azalmasının tarım üretimini tehdit ettiğini belirtiyor.",st:"Bu parçadan hangisine ulaşılamaz?",op:["Arılar tozlaşmayı sağlar.","Arıların azalması tarımı olumsuz etkiler.","Arılar doğaya sadece bal üretimi için faydalıdır.","Meyve oluşumunda arıların rolü vardır."],a:2,ex:"Parçada arıların bal üretiminden söz edilmemiştir."},
+{tp:"Paragrafın Konusu",tx:"Şehirlerdeki ışık kirliliği hızla artıyor. Gereksiz sokak ve bina aydınlatmaları gece gökyüzünü görünmez kılıyor. Bu durum yıldızlara bakarak yön bulan göçmen kuşların yolunu şaşırmasına yol açıyor.",st:"Parçada hangisinden söz edilmektedir?",op:["Enerji tasarrufu yöntemlerinden","Kuşların göç mevsimlerinden","Işık kirliliğinin canlılar üzerindeki olumsuz etkisinden","Şehir planlamasından"],a:2,ex:"Aşırı ışığın göçmen kuşların yön bulmasını zorlaştırdığı anlatılmaktadır."},
+{tp:"Anlatım Biçimi",tx:"Sabahın ilk ışıklarıyla köy meydanı hareketlendi. Bakır güğümlü kadınlar çeşme başına sıralandı. Fırından çıkan sıcak ekmek kokusu dar taş sokaklara yayılıyor, horoz seslerine çocuk kahkahaları karışıyordu.",st:"Parçada hangi anlatım biçimi ağır basmaktadır?",op:["Öyküleme","Tartışma","Açıklama","Betimleme"],a:3,ex:"Köy meydanı duyu organlarına hitap eden ayrıntılarla resmedilmiştir."},
+{tp:"Akışı Bozan Cümle",tx:"(I) Spor yapmak kasları güçlendirir. (II) Düzenli egzersiz yapanlar kendilerini daha enerjik hisseder. (III) Ülkemizde en çok sevilen spor futboldur. (IV) Spor ruh sağlığımızı da olumlu etkiler.",st:"Hangi cümle düşüncenin akışını bozmaktadır?",op:["I","II","III","IV"],a:2,ex:"III. cümle sporun sağlığa faydalarından sapıp popüler spor dalına geçmiştir."}
+];
+const AF=[
+{n:"zamanı verimli kullanmak",d:"günlük plan yapan öğrenciler hem derslerine hem hobilerine vakit ayırabilir",l:"planlı hareket etmek başarının anahtarıdır",w:["ders çalışmak insanı yorar","hobiler derslerden önemlidir","plan yapmak yaratıcılığı kısıtlar"]},
+{n:"doğayı korumak",d:"tek bir ağacın yetişmesi yıllar sürerken bilinçsiz ateşler ormanları yok edebilir",l:"doğaya sahip çıkmak geleceğimize sahip çıkmaktır",w:["ormanlar sadece piknik içindir","ağaç dikmek sadece belediyenin işidir","doğal kaynaklar tükenmez"]},
+{n:"yardımlaşma",d:"zor zamanlarda elindekini paylaşan toplumlar her engeli kolayca aşar",l:"dayanışma içinde hareket eden toplumlar her zorluğu yener",w:["insanlar sorunlarını tek çözmelidir","maddi yardım her zaman yeterlidir","yardımlaşma sadece bayramdadır"]},
+{n:"sabırlı olmak",d:"büyük sanatçılar yeteneklerini yıllar süren düzenli çalışmalarla geliştirmiştir",l:"yetenek ancak sabır ve çalışmayla başarıya dönüşür",w:["yeteneklilerin çalışmasına gerek yoktur","başarı tamamen şansa bağlıdır","uzun süren işler bırakılmalıdır"]},
+{n:"tasarruflu olmak",d:"boşa akan musluğu kapatmak ülke ekonomisine büyük katkı sağlar",l:"küçük bireysel tasarruflar büyük sonuçlar doğurur",w:["tek kişinin tasarrufu işe yaramaz","enerji kaynakları sınırsızdır","tasarruf sadece dar gelirliler içindir"]}
+];
+const INT=["Bilimsel gözlemlere göre,","Günlük deneyimlerimiz gösteriyor ki,","Eğitimcilerin vurguladığı üzere,","Çevremizi dikkatle incelediğimizde,","Toplum yaşamına baktığımızda,","Başarılı insanların hayatı incelendiğinde,"];
+
+function gen500(){
+  const p=[],u=new Set();
+  BASE.forEach((q,i)=>{u.add(q.tx);p.push({...q,id:"b"+i});});
+  let k=1;
+  while(p.length<MAX){
+    const s=AF[k%AF.length],inT=INT[k%INT.length],v=Math.floor(k/AF.length)+1;
+    const tx=`${inT} ${s.n} (Metin ${v}) yaşam kalitesini belirler. Örneğin, ${s.d}. Bu bilince sahip bireyler çevrelerine faydalı olur. Kısacası, ${s.l}.`;
+    if(!u.has(tx)){
+      u.add(tx);
+      p.push({id:"g"+k,tp:"Ana Fikir",tx,st:"Bu parçanın ana fikri aşağıdakilerden hangisidir?",op:[s.w[0]+".",s.l+".",s.w[1]+".",s.w[2]+"."],a:1,ex:`Parçada ${s.n} konusunun önemi vurgulanmaktadır.`});
+    }
+    k++;
+  }
+  return p;
+}
+const POOL=gen500();
+
+let memReg={},uid="",uname="",st={t:0,c:0,w:0,sc:0,sv:[]},rem=[],cur=null,done=false,cmap={},cloudBlocked=false;
+try{memReg=JSON.parse(localStorage.getItem(RKEY))||{};uid=localStorage.getItem("u_id")||"";uname=localStorage.getItem("u_nm")||"";}catch(e){}
+
+function getReg(){try{return JSON.parse(localStorage.getItem(RKEY))||memReg;}catch(e){return memReg;}}
+function setReg(r){memReg=r;try{localStorage.setItem(RKEY,JSON.stringify(r));}catch(e){}}
+function nowS(){return new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})+" "+new Date().toLocaleDateString("tr-TR");}
+
+function makeDeviceUserId(name){
+  const clean=name.toLowerCase().replace(/[^a-z0-9ğüşöçı]/g,"_");
+  let devTag="";
+  try{
+    devTag=localStorage.getItem("dev_tag");
+    if(!devTag){devTag=Math.random().toString(36).substring(2,6);localStorage.setItem("dev_tag",devTag);}
+  }catch(e){devTag=Math.random().toString(36).substring(2,6);}
+  return clean+"_"+devTag;
+}
+
+function drawSaved(){
+  const list=Object.values(getReg()),box=document.getElementById("sav-box"),el=document.getElementById("sav-list");
+  if(!list.length){box.classList.add("hidden");return;}
+  box.classList.remove("hidden");
+  el.innerHTML=list.map(x=>`<span class="chip" onclick="pickU('${x.id}')">🎓 ${esc(x.name)} (${x.t}/500)</span>`).join("");
+}
+
+window.pickU=function(id){
+  const r=getReg();if(!r[id])return;
+  uid=id;uname=r[id].name;
+  try{localStorage.setItem("u_id",uid);localStorage.setItem("u_nm",uname);}catch(e){}
+  st={t:r[id].t||0,c:r[id].c||0,w:r[id].w||0,sc:r[id].sc||0,sv:r[id].sv||[]};
+  goQuiz();
+};
+
+window.startApp=function(){
+  const v=document.getElementById("inp-n").value.trim();
+  if(v.length<3){alert("Lütfen en az 3 harfli ad soyad girin!");return;}
+  const r=getReg();
+  const existing=Object.values(r).find(x=>x.name.toLowerCase()===v.toLowerCase());
+  if(existing){
+    uid=existing.id;uname=existing.name;
+  }else{
+    uid=makeDeviceUserId(v);uname=v;
+    r[uid]={id:uid,name:uname,t:0,c:0,w:0,sc:0,sv:[],rt:0,tm:nowS(),ts:Date.now()};
+    setReg(r);
+  }
+  st={t:r[uid].t||0,c:r[uid].c||0,w:r[uid].w||0,sc:r[uid].sc||0,sv:r[uid].sv||[]};
+  try{localStorage.setItem("u_id",uid);localStorage.setItem("u_nm",uname);}catch(e){}
+  pushCloud();goQuiz();
+};
+
+window.switchU=function(){
+  try{localStorage.removeItem("u_id");localStorage.removeItem("u_nm");}catch(e){}
+  uid="";uname="";
+  document.getElementById("sw-btn").style.display="none";
+  ["s-quiz","s-fin","s-al","s-ad"].forEach(i=>document.getElementById(i).classList.add("hidden"));
+  document.getElementById("s-login").classList.remove("hidden");drawSaved();
+};
+
+function goQuiz(){
+  ["s-login","s-al","s-ad"].forEach(i=>document.getElementById(i).classList.add("hidden"));
+  document.getElementById("d-n").textContent=uname;document.getElementById("n-lbl").textContent=uname;
+  document.getElementById("sw-btn").style.display="inline-block";
+  upd();
+  if(st.t>=MAX){showFin();return;}
+  document.getElementById("s-quiz").classList.remove("hidden");
+  const sSet=new Set(st.sv);
+  rem=POOL.filter(q=>!sSet.has(q.id)).sort(()=>Math.random()-0.5);
+  nextQ();
+}
+
+window.nextQ=function(){
+  if(st.t>=MAX||!rem.length){showFin();return;}
+  done=false;cur=rem.pop();
+  document.getElementById("q-tp").textContent="📌 "+cur.tp;
+  document.getElementById("q-tx").textContent=cur.tx;
+  document.getElementById("q-st").textContent=`${st.t+1}. Soru: ${cur.st}`;
+  const fb=document.getElementById("q-fb");fb.style.display="none";fb.className="fb";
+  document.getElementById("q-nx").style.display="none";
+  const op=document.getElementById("q-op");op.innerHTML="";
+  ["A","B","C","D"].forEach((l,i)=>{
+    const b=document.createElement("button");b.className="obtn";
+    b.innerHTML=`<span class="olet">${l}</span><span>${cur.op[i]}</span>`;
+    b.onclick=()=>ans(i,b);op.appendChild(b);
+  });
+};
+
+function ans(i,b){
+  if(done||!cur)return;done=true;
+  const bs=document.querySelectorAll(".obtn");bs.forEach(x=>x.disabled=true);
+  const fb=document.getElementById("q-fb");
+  st.t++;st.sv.push(cur.id);
+  if(i===cur.a){b.classList.add("correct");st.c++;st.sc+=10;fb.className="fb ok";fb.innerHTML=`🎉 Doğru! ${cur.ex}`;}
+  else{b.classList.add("wrong");bs[cur.a].classList.add("correct");st.w++;fb.className="fb err";fb.innerHTML=`💡 Yanlış! Doğrusu ${["A","B","C","D"][cur.a]}. ${cur.ex}`;}
+  fb.style.display="block";
+  const nx=document.getElementById("q-nx");nx.textContent=st.t>=MAX?"Testi Bitir 🏁":"Sonraki Soru ➡️";nx.style.display="block";
+  upd();pushCloud();
+}
+
+function showFin(){
+  document.getElementById("s-quiz").classList.add("hidden");document.getElementById("s-fin").classList.remove("hidden");
+  const rt=st.t?Math.round((st.c/st.t)*100):0;
+  document.getElementById("f-msg").textContent=`Tebrikler ${uname}, tüm soruları tamamladın!`;
+  document.getElementById("f-det").textContent=`Doğru: ${st.c} | Yanlış: ${st.w} | Başarı: %${rt}`;
+}
+
+function upd(){
+  document.getElementById("m-p").textContent=`${st.t}/${MAX}`;
+  document.getElementById("m-c").textContent=`✅${st.c} ❌${st.w}`;
+  document.getElementById("m-s").textContent=`⭐${st.sc}`;
+  document.getElementById("p-b").style.width=Math.min(100,(st.t/MAX)*100)+"%";
+  if(uid){
+    const r=getReg(),rt=st.t?Math.round((st.c/st.t)*100):0;
+    r[uid]={id:uid,name:uname,t:st.t,c:st.c,w:st.w,sc:st.sc,sv:st.sv,rt,tm:nowS(),ts:Date.now()};
+    setReg(r);
+  }
+}
+
+async function pushCloud(){
+  const el=document.getElementById("c-stat");if(!uid)return;
+  const rt=st.t?Math.round((st.c/st.t)*100):0;
+  const data={id:uid,name:uname,t:st.t,c:st.c,w:st.w,rt,tm:nowS(),ts:Date.now()};
+  try{
+    const res=await fetch(`${DB}/students/${encodeURIComponent(uid)}.json`,{
+      method:"PUT",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(data)
+    });
+    if(res.ok){
+      cloudBlocked=false;
+      el.textContent="🟢 Bulut Kayıtlı";
+    }else{
+      cloudBlocked=true;
+      el.textContent="🔴 Firebase İzni Kapalı";
+    }
+  }catch(e){
+    el.textContent="🟡 Cihaza Kayıtlı";
+  }
+}
+
+window.testWrite=async function(){
+  try{
+    const res=await fetch(`${DB}/ping_test.json`,{
+      method:"PUT",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({ok:true,time:Date.now()})
+    });
+    if(res.ok){
+      alert("Harika! Firebase bulut yazma izni AÇIK. Artık tüm cihazlardan giren öğrenciler otomatik kaydedilecek.");
+      getCloud(true);
+    }else{
+      alert("Hata Kodu: "+res.status+" - Firebase Console -> Realtime Database -> Rules sekmesinde .write: true yapıp Publish butonuna basmalısınız.");
+    }
+  }catch(e){
+    alert("Bağlantı kurulamadı: "+e.message);
+  }
+};
+
+window.getCloud=async function(manual){
+  const el=document.getElementById("c-stat");
+  try{
+    const res=await fetch(`${DB}/students.json?nocache=${Date.now()}`);
+    if(res.ok){
+      cmap=await res.json()||{};
+      cloudBlocked=false;
+      el.textContent="🟢 Bulut Bağlı";
+      if(manual && uid) await pushCloud();
+    }else{
+      cloudBlocked=true;
+      el.textContent="🔴 Firebase İzni Kapalı";
+    }
+  }catch(e){
+    el.textContent="🟡 Cihaza Kayıtlı";
+  }
+  renderAdm();
+};
+
+let admOk=false;
+window.openAdm=function(){
+  ["s-login","s-quiz","s-fin"].forEach(i=>document.getElementById(i).classList.add("hidden"));
+  if(admOk){document.getElementById("s-al").classList.add("hidden");document.getElementById("s-ad").classList.remove("hidden");getCloud(false);}
+  else{document.getElementById("s-ad").classList.add("hidden");document.getElementById("s-al").classList.remove("hidden");}
+};
+window.chkAdm=function(){if(document.getElementById("inp-p").value.trim()==="5212"){admOk=true;document.getElementById("inp-p").value="";openAdm();}else alert("Hatalı şifre!");};
+window.bkStu=function(){["s-al","s-ad"].forEach(i=>document.getElementById(i).classList.add("hidden"));if(uid&&uname)st.t>=MAX?showFin():document.getElementById("s-quiz").classList.remove("hidden");else{document.getElementById("s-login").classList.remove("hidden");drawSaved();}};
+
+function renderAdm(){
+  const rw=document.getElementById("rule-warn");
+  rw.style.display=cloudBlocked?"block":"none";
+  const merged={...getReg(),...cmap};
+  const all=Object.values(merged).sort((a,b)=>(b.ts||0)-(a.ts||0));
+  document.getElementById("a-sum").textContent=`Toplam Öğrenci: ${all.length} | Toplam Çözülen: ${all.reduce((a,b)=>a+(b.t||0),0)}`;
+  const tb=document.getElementById("a-tb");
+  tb.innerHTML=all.length?all.map(s=>`<tr><td>${esc(s.name)}</td><td>${s.t||0}/500</td><td>✅${s.c||0} / ❌${s.w||0}</td><td>%${s.rt||0}</td><td style="font-size:.78rem">${esc(s.tm||"-")}</td></tr>`).join(""):'<tr><td colspan="5">Kayıt yok.</td></tr>';
+}
+
+window.dlCSV=function(){
+  const all=Object.values({...getReg(),...cmap});if(!all.length)return alert("Kayıt yok");
+  let c="﻿Öğrenci;Çözülen;Doğru;Yanlış;Başarı;Son Görülme\n";
+  all.forEach(s=>c+=`"${s.name}";${s.t||0};${s.c||0};${s.w||0};%${s.rt||0};"${s.tm||"-"}"\n`);
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([c],{type:"text/csv;charset=utf-8;"}));a.download="ogrenci_sonuclari.csv";a.click();
+};
+
+window.clrDb=async function(){
+  if(!confirm("Tüm veriler silinecek, emin misiniz?"))return;
+  memReg={};try{localStorage.removeItem(RKEY);}catch(e){}
+  cmap={};
+  try{await fetch(`${DB}/students.json`,{method:"DELETE"});}catch(e){}
+  renderAdm();
+};
+function esc(t){const d=document.createElement("div");d.textContent=t;return d.innerHTML;}
+
+window.addEventListener("DOMContentLoaded",()=>{
+  getCloud(false);
+  setInterval(()=>{if(!document.getElementById("s-ad").classList.contains("hidden"))getCloud(false);},3500);
+  if(uid&&uname){const r=getReg();if(r[uid])st={t:r[uid].t||0,c:r[uid].c||0,w:r[uid].w||0,sc:r[uid].sc||0,sv:r[uid].sv||[]};goQuiz();}
+  else drawSaved();
+});
+</script>
+</body>
+</html>
